@@ -28,8 +28,7 @@ The pipeline has three stages:
 
 ## 📷 Dashboard Preview
 
-![Power BI Dashboard](https://github.com/vishnuvardhan939/Motorcycle_Parts_Sales_Analysis/blob/9b2021665be1c5220938c9172f53e6cd39e70491/Screenshot%202026-08-25%20205646.png)
-
+![Power BI Dashboard](https://github.com/vishnuvardhan939/Motorcycle_Parts_Sales_Analysis/blob/e08329586afd4fd242ae3e105efe8cb1ebb3e0a5/Screenshot%202026-08-25%20220116.png)
 *Interactive Power BI dashboard showing revenue trends, category performance, and warehouse-wise breakdowns.*
 
 ## 🧾 Dataset Description
