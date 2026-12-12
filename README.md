@@ -1,46 +1,79 @@
-# Motorcycle Part Sales Analysis
+# 🏍️ Motorcycle Parts Sales Analysis | Python & Power BI
 
-An end-to-end data analysis project covering synthetic data generation, data cleaning, exploratory data analysis (EDA), and an interactive Power BI dashboard for motorcycle spare-part sales.
+An end-to-end analytics project on motorcycle spare-part sales: a Python pipeline that generates data, cleans it and runs exploratory analysis, followed by an interactive Power BI dashboard.
 
-## 📁 Project Structure
+![Power BI Dashboard](images/dashboard-preview.png)
+*Power BI dashboard showing revenue trends, category performance and warehouse-wise breakdowns.*
 
-```
-.
-├── dataset.py               # Generates a synthetic raw sales dataset
-├── clean.py                 # Cleans and transforms the raw dataset
-├── eda.py                   # Performs exploratory data analysis with visualizations
-├── dashboard.pbix           # Power BI dashboard built on the cleaned data
-├── screenshots/
-│   └── dashboard.png        # Screenshot of the Power BI dashboard
-└── README.md
-```
+---
 
-## 📊 Project Overview
+## 📌 Business Problem
 
-This project simulates a motorcycle spare-parts sales operation across multiple warehouses and cities in India, then processes that data into a clean, analysis-ready format for reporting and visualization.
+A spare-parts business operating through several warehouses and cities needs to know **which product categories earn the most, which warehouses perform best, and how revenue changes month to month**, so it can plan stock and focus on its strongest products and locations.
 
-The pipeline has three stages:
+---
 
-1. **Data Generation** (`dataset.py`) – creates a synthetic dataset of 10,000 sales transactions.
-2. **Data Cleaning** (`clean.py`) – handles missing values, removes duplicates, standardizes formatting, and engineers new features.
-3. **Exploratory Data Analysis** (`eda.py`) – generates summary statistics and visual insights.
-4. **Dashboard** (`dashboard.pbix`) – an interactive Power BI report built from the cleaned dataset.
+## 🔍 Key Findings
 
-## 📷 Dashboard Preview
+> Replace every `[X]` with the real value from your dashboard or EDA output.
 
-![Power BI Dashboard](https://github.com/vishnuvardhan939/Motorcycle_Parts_Sales_Analysis/blob/e08329586afd4fd242ae3e105efe8cb1ebb3e0a5/Screenshot%202026-08-25%20220116.png)
-*Interactive Power BI dashboard showing revenue trends, category performance, and warehouse-wise breakdowns.*
+- **Total net revenue:** [X] across 10,000 transactions.
+- **Top category:** [Category name] generated [X]% of net revenue.
+- **Top warehouse:** [WH name] led with [X] in net revenue, compared with [X] for the lowest warehouse.
+- **Monthly trend:** Net revenue peaked in [Month Year] and was lowest in [Month Year].
+- **Returns impact:** Returns reduced revenue by about [X]%.
+- **Top city:** [City] had the highest sales.
 
-## 🧾 Dataset Description
+*The dataset is synthetic (see Notes), so these results show what the pipeline and dashboard can produce, not real business performance.*
 
-Each record represents a single sales transaction with the following fields:
+---
+
+## 💡 Business Recommendations
+
+- **Stock planning:** Keep more inventory of [top category] since it drives the most revenue.
+- **Warehouse review:** Investigate why [lowest warehouse] trails the others and compare its product mix with the leader.
+- **Seasonal planning:** Prepare for demand around the peak month, [Month].
+- **Returns:** Look at which products have high return rates and whether quality or fit is the cause.
+
+---
+
+## 🛠️ Tools & Technologies
+
+| Tool | Purpose |
+|---|---|
+| Python | Data generation, cleaning and analysis |
+| Pandas | Data cleaning and transformation |
+| Matplotlib, Seaborn | Visualizations in the EDA step |
+| Power BI | Interactive dashboard and reporting |
+
+---
+
+## 🔄 Project Pipeline
+
+1. **Data generation** (`scripts/dataset.py`): creates a synthetic dataset of 10,000 sales transactions.
+2. **Data cleaning** (`scripts/clean.py`): handles missing values, removes duplicates, standardizes formats and creates new columns.
+3. **Exploratory data analysis** (`scripts/eda.py`): produces summary statistics and charts.
+4. **Dashboard** (`dashboard/dashboard.pbix`): Power BI report built on the cleaned data.
+
+### Data cleaning steps
+
+- Filled missing numeric values with `0` and missing categories with `Unknown`.
+- Removed duplicate rows (found: [X]).
+- Standardized text and date formats.
+- Created `netrevenue` and `month_year` columns.
+
+---
+
+## 🧾 Dataset
+
+Each row is one sales transaction.
 
 | Column | Description |
 |---|---|
-| `Sale_ID` | Unique identifier for the transaction |
+| `Sale_ID` | Unique transaction ID |
 | `Date` | Date of sale |
 | `Warehouse_ID` | Warehouse fulfilling the order (WH1, WH2, WH3) |
-| `Product_Category` | Category of the part (Engine Parts, Brake Systems, Tires, Accessories) |
+| `Product_Category` | Engine Parts, Brake Systems, Tires or Accessories |
 | `Product_Name` | Specific product sold |
 | `Quantity` | Units sold |
 | `Unit_Price` | Price per unit |
@@ -48,74 +81,104 @@ Each record represents a single sales transaction with the following fields:
 | `Returns` | Units returned |
 | `Location` | City where the sale occurred |
 
-After cleaning, an additional derived column is added:
+**Columns created during cleaning:**
 
 | Column | Description |
 |---|---|
 | `netrevenue` | `(Quantity × Unit_Price) − Discount − (Returns × Unit_Price)` |
-| `month_year` | Sale date truncated to month for trend analysis |
+| `month_year` | Sale date reduced to month, for trend analysis |
 
-## ⚙️ Setup
+---
 
-### Requirements
+## 📈 Analyses Performed
+
+- **Revenue distribution:** how net revenue is spread across transactions.
+- **Monthly trend:** seasonality and growth over time.
+- **Category performance:** which part categories bring in the most revenue.
+- **Warehouse performance:** revenue compared across warehouses.
+
+---
+
+## 📁 Repository Structure
+
+```text
+Motorcycle_Parts_Sales_Analysis/
+├── scripts/
+│   ├── dataset.py        # generates the synthetic raw dataset
+│   ├── clean.py          # cleans and transforms the data
+│   └── eda.py            # exploratory analysis and charts
+├── dashboard/
+│   └── dashboard.pbix    # Power BI dashboard
+├── images/
+│   └── dashboard-preview.png
+└── README.md
 ```
-pandas
-matplotlib
-seaborn
-```
 
-Install dependencies:
-```bash
-pip install pandas matplotlib seaborn
-```
+If you keep the generated CSV files in the repository, put them in a `data/` folder.
 
-### Usage
+---
 
-**1. Generate the raw dataset**
-```bash
-python dataset.py
-```
-Produces `motorcycle_part_sales_10000.csv`.
+## 🚀 How to Run
 
-**2. Clean the dataset**
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/vishnuvardhan939/Motorcycle_Parts_Sales_Analysis.git
+   cd Motorcycle_Parts_Sales_Analysis
+   ```
+2. Install the libraries:
+   ```bash
+   pip install pandas matplotlib seaborn
+   ```
+3. Generate the raw data:
+   ```bash
+   python scripts/dataset.py
+   ```
+   This creates `motorcycle_part_sales_10000.csv`.
+4. Clean the data. Update the file path inside `scripts/clean.py` so it points to your CSV, then run:
+   ```bash
+   python scripts/clean.py
+   ```
+   This creates `motorcycle_part_sales_cleaned.csv`.
+5. Run the analysis. Update the path inside `scripts/eda.py` to the cleaned CSV, then run:
+   ```bash
+   python scripts/eda.py
+   ```
+6. Open `dashboard/dashboard.pbix` in [Power BI Desktop](https://www.microsoft.com/power-bi/) to explore the dashboard.
 
-Update the file path inside `clean.py` to point to your raw CSV, then run:
-```bash
-python clean.py
-```
-Produces `motorcycle_part_sales_cleaned.csv`.
+**Note:** File paths in `clean.py` and `eda.py` may be set for a Windows computer. Change them to match your own folders before running.
 
-**3. Run exploratory data analysis**
+---
 
-Update the file path inside `eda.py` to point to your cleaned CSV, then run:
-```bash
-python eda.py
-```
-This generates:
-- Distribution of net revenue
-- Monthly net revenue trend
-- Top product categories by revenue
-- Warehouse-wise revenue performance
+## ⚠️ Limitations
 
-**4. Explore the dashboard**
+- The data is **synthetic**, so findings reflect how it was generated and not real sales.
+- Filling missing numeric values with `0` can understate revenue. Using the median or removing those rows could give different totals.
+- Only three warehouses and four product categories are included.
+- The analysis describes the past and doesn't forecast future sales.
 
-Open `dashboard.pbix` in [Power BI Desktop](https://www.microsoft.com/power-bi/) to explore the interactive report. A static preview is included above and in `screenshots/dashboard.png`.
+---
 
-> **Note:** File paths in `clean.py` and `eda.py` are currently hardcoded (Windows-style paths). Update these to match your local environment before running.
+## 🔮 Future Improvements
 
-## 📈 Key Analyses
+- Replace hardcoded file paths with relative paths so scripts run without edits.
+- Add profit margin analysis if cost data is available.
+- Add return-rate analysis by product.
+- Add a forecast of monthly revenue.
+- Repeat the analysis on a real sales dataset.
 
-- **Revenue distribution** – how net revenue is spread across transactions
-- **Monthly trends** – seasonality and growth patterns over time
-- **Category performance** – which part categories drive the most revenue
-- **Warehouse performance** – comparative revenue across warehouses
-
-## 🛠️ Tech Stack
-
-- **Python** – data generation, cleaning, and EDA (`pandas`, `matplotlib`, `seaborn`)
-- **Power BI** – interactive dashboard and reporting
+---
 
 ## 📌 Notes
 
-- The dataset used here (`dataset.py`) is **synthetically generated** for demonstration/practice purposes and does not reflect real sales data.
-- Missing values in key numeric fields are filled with `0`, and missing categorical fields are filled with `"Unknown"` during cleaning.
+- The dataset comes from `dataset.py` and is generated for practice and demonstration only.
+- Missing numeric values are filled with `0` and missing categories with `Unknown` during cleaning.
+
+---
+
+## 👨‍💻 Author
+
+**Vishnu Vardhan Thumpera**
+Aspiring Data Analyst | Python | Pandas | SQL | Power BI | Advanced Excel
+
+- GitHub: [vishnuvardhan939](https://github.com/vishnuvardhan939)
+- LinkedIn: [Connect with me](https://www.linkedin.com/in/vishnu-vardhan-426241433/)
