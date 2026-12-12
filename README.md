@@ -2,7 +2,7 @@
 
 An end-to-end analytics project on motorcycle spare-part sales: a Python pipeline that generates data, cleans it and runs exploratory analysis, followed by an interactive Power BI dashboard.
 
-![Power BI Dashboard](images/dashboard-preview.png)
+![Power BI Dashboard](https://github.com/vishnuvardhan939/Motorcycle_Parts_Sales_Analysis/blob/601c88dae5caf9695ad6be5118d96cff1454a59d/images/Screenshot%202026-08-25%20220116.png)
 *Power BI dashboard showing revenue trends, category performance and warehouse-wise breakdowns.*
 
 ---
